@@ -31,7 +31,7 @@ jobs:
         run: pnpm --filter @playbykey/theory typecheck
 
       - name: Test
-        run: pnpm --filter @playbykey/theory test
+        run: pnpm exec vitest run packages/theory/
 
       - name: Build @playbykey/theory
         run: pnpm --filter @playbykey/theory build
