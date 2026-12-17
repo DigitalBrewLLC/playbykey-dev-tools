@@ -263,7 +263,13 @@ const getChordByDegree = (
   }
 };
 
-const CHORD_TYPES = Object.values(ChordTypes);
+/** Each chord type's sorted pitch classes, computed once for detectChords. */
+const CHORD_PITCH_CLASSES = Object.values(ChordTypes).map((type) => ({
+  type,
+  pitchClasses: CHORD_DEFINITIONS[type].semitoneOffsets
+    .map((offset) => offset % 12)
+    .sort((a, b) => a - b),
+}));
 
 /**
  * Returns every chord that matches a set of notes, as key-value pairs
@@ -297,15 +303,11 @@ const detectChords = (
     const offsets = uniqueNotes
       .map((note) => getSemitoneDistance(candidateRoot, note))
       .sort((a, b) => a - b);
-    const rootMatches = CHORD_TYPES.filter((type) => {
-      const definitionOffsets = [...CHORD_DEFINITIONS[type].semitoneOffsets]
-        .map((offset) => offset % 12)
-        .sort((a, b) => a - b);
-      return (
-        definitionOffsets.length === offsets.length &&
-        definitionOffsets.every((offset, i) => offset === offsets[i])
-      );
-    });
+    const rootMatches = CHORD_PITCH_CLASSES.filter(
+      ({ pitchClasses }) =>
+        pitchClasses.length === offsets.length &&
+        pitchClasses.every((offset, i) => offset === offsets[i])
+    ).map(({ type }) => type);
     if (rootMatches.length > 0) {
       matches[candidateRoot] = rootMatches;
     }
