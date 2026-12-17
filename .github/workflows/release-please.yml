@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Publish the version of this package that is on main
+        required: true
+        type: choice
+        options:
+          - theory
+          - theory-mcp
 
 permissions:
   contents: write
@@ -28,9 +37,13 @@ jobs:
     if: >-
       always() &&
       needs.release-please.result == 'success' &&
-      needs.release-please.outputs.releases_created == 'true' &&
-      contains(fromJSON(needs.release-please.outputs.paths_released), 'packages/theory')
+      (inputs.package == 'theory' ||
+      (needs.release-please.outputs.releases_created == 'true' &&
+      contains(fromJSON(needs.release-please.outputs.paths_released), 'packages/theory')))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
 
@@ -46,18 +59,20 @@ jobs:
 
       - name: Publish to npm
         run: pnpm --filter theory publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-theory-mcp:
     needs: [release-please, publish-npm]
     if: >-
       always() &&
       needs.release-please.result == 'success' &&
-      needs.release-please.outputs.releases_created == 'true' &&
-      contains(fromJSON(needs.release-please.outputs.paths_released), 'packages/theory-mcp') &&
+      (inputs.package == 'theory-mcp' ||
+      (needs.release-please.outputs.releases_created == 'true' &&
+      contains(fromJSON(needs.release-please.outputs.paths_released), 'packages/theory-mcp'))) &&
       (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
 
@@ -74,8 +89,6 @@ jobs:
 
       - name: Publish to npm
         run: pnpm --filter theory-mcp publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   build-theory-docs:
     needs: release-please
