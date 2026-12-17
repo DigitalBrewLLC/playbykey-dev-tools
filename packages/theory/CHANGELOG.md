@@ -7,6 +7,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [2.1.1](https://github.com/DigitalBrewLLC/playbykey-dev-tools/compare/theory-v2.1.0...theory-v2.1.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **theory:** improve chord detection efficiency ([33aa84c](https://github.com/DigitalBrewLLC/playbykey-dev-tools/commit/33aa84c0da7ea61107f77fa2d4fb7d7483eccced))
+* **theory:** improve progression rendering efficiency ([0aefbc2](https://github.com/DigitalBrewLLC/playbykey-dev-tools/commit/0aefbc2780d49363564cd55cd41a8121a27fccbc))
+
 ## [2.1.0](https://github.com/DigitalBrewLLC/playbykey-dev-tools/compare/theory-v2.0.1...theory-v2.1.0) (2026-09-01)
 
 
