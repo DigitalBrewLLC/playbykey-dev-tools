@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/DigitalBrewLLC/playbykey-dev-tools/compare/theory-mcp-v2.2.0...theory-mcp-v2.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **theory-mcp:** require a patched MCP SDK version ([73af9f6](https://github.com/DigitalBrewLLC/playbykey-dev-tools/commit/73af9f6c56d8ebd19cc3c51630f91d09147d49e0))
+
 ## [2.2.0](https://github.com/DigitalBrewLLC/playbykey-dev-tools/compare/theory-mcp-v2.1.1...theory-mcp-v2.2.0) (2026-09-14)
 
 
