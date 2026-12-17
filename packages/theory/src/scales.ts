@@ -329,17 +329,11 @@ const getScaleNotes = (root: Note, scaleType: ScaleType): Note[] => {
   }
 
   if (scaleType === ScaleTypes.PentatonicMajor) {
-    const degrees = new Set<number>(PENTATONIC_MAJOR_DEGREES);
-    return getModeNotes(root, Modes.Ionian).filter((_, i) =>
-      degrees.has(i + 1)
-    );
+    return getPentatonicNotes(root, PentatonicTypes.Major);
   }
 
   if (scaleType === ScaleTypes.PentatonicMinor) {
-    const degrees = new Set<number>(PENTATONIC_MINOR_DEGREES);
-    return getModeNotes(root, Modes.Aeolian).filter((_, i) =>
-      degrees.has(i + 1)
-    );
+    return getPentatonicNotes(root, PentatonicTypes.Minor);
   }
 
   return getModeNotes(root, Modes.Ionian);
