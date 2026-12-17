@@ -1,4 +1,4 @@
-import { getChordByDegree } from './chords';
+import { getChordByDegree, getDiatonicChords } from './chords';
 import { ChordTypes, Modes, ProgressionIds } from './constants';
 import { elementAt } from './engine';
 import type { Chord, ChordType, ModeName, Note, ProgressionId } from './types';
@@ -112,10 +112,14 @@ const getRomanNumeral = (
 const getProgressionInKey = (
   progressionId: ProgressionId,
   root: Note
-): Chord[] =>
-  PROGRESSION_DEFINITIONS[progressionId].degrees.map((degree) =>
-    getChordByDegree(degree, root, Modes.Ionian)
-  );
+): Chord[] => {
+  const { degrees } = PROGRESSION_DEFINITIONS[progressionId];
+  const diatonicChords = getDiatonicChords(root, Modes.Ionian);
+  // Copied so repeated degrees don't share one object.
+  return degrees.map((degree) => ({
+    ...elementAt(diatonicChords, degree - 1),
+  }));
+};
 
 export type { ProgressionDefinition };
 export { PROGRESSION_DEFINITIONS, getProgressionInKey, getRomanNumeral };
