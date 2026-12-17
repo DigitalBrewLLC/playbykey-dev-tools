@@ -271,7 +271,7 @@ const getCircleOfFifthsOrder = (): readonly Note[] => {
     result.push(noteAtIndex(index));
     index = (index + 7) % 12;
   }
-  return result as readonly Note[];
+  return result;
 };
 
 /**
